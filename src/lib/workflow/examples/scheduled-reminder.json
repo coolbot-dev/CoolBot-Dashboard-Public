@@ -1,0 +1,40 @@
+{
+  "name": "Scheduled Reminder",
+  "description": "Sends a daily reminder message to a channel",
+  "type": "SCHEDULED",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "scheduled_start",
+      "data": {
+        "blockType": "scheduled_start",
+        "cron_expression": "0 9 * * *",
+        "timezone": "UTC"
+      },
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "message_1",
+      "type": "send_message",
+      "data": {
+        "blockType": "send_message",
+        "channel_id": "YOUR_CHANNEL_ID",
+        "use_embed": true,
+        "embed_title": "Daily Reminder",
+        "embed_description": "Good morning! Don't forget to check in today.",
+        "embed_color": "#F59E0B"
+      },
+      "position": { "x": 450, "y": 250 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "message_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Onboarding Welcome",
+  "description": "Welcome a new member, share next steps, and point them to your starter channels.",
+  "type": "GUILD_MEMBER_JOIN",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "guild_join_start",
+      "data": {},
+      "position": { "x": 240, "y": 220 }
+    },
+    {
+      "id": "dm_1",
+      "type": "send_dm",
+      "data": {
+        "message": "Welcome to {{guild.name}}, {{user.name}}. Start with #introductions, read #rules, and grab your roles in #role-select."
+      },
+      "position": { "x": 460, "y": 220 }
+    },
+    {
+      "id": "channel_1",
+      "type": "send_message",
+      "data": {
+        "channel_id": "{{global.onboarding_channel_id}}",
+        "message": "{{user.mention}} just joined. Give them a warm welcome and point them toward the onboarding flow."
+      },
+      "position": { "x": 700, "y": 220 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "dm_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e2",
+      "source": "dm_1",
+      "target": "channel_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}

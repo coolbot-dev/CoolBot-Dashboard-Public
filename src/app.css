@@ -1,0 +1,1130 @@
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-info: hsl(var(--info));
+  --color-danger: hsl(var(--danger));
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Sharp system: every radius step is square. rounded-full (avatars, switches, spinners) is untouched. */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+}
+
+@layer base {
+  :root {
+    --radius: 0px;
+    --background: 0 0% 100%;
+    --success: 142 70% 28%;
+    --warning: 32 95% 34%;
+    --info: 214 85% 40%;
+    --danger: 0 72% 45%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --sidebar: 0 0% 98%;
+    --sidebar-foreground: 240 10% 3.9%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 240 5.9% 90%;
+    --sidebar-ring: 240 5.9% 10%;
+    /* Font sizes - themeable */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+    --font-size-6xl: 3.75rem;
+    --font-size-7xl: 4.5rem;
+    --font-size-8xl: 6rem;
+    --font-size-9xl: 8rem;
+  }
+
+  .dark {
+    --background: 0 0% 11%;
+    --success: 142 60% 50%;
+    --warning: 38 92% 56%;
+    --info: 210 90% 64%;
+    --danger: 0 78% 64%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 14%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 15%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 85%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 19%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 19%;
+    --muted-foreground: 0 0% 66%;
+    --accent: 0 0% 21%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 23%;
+    --input: 0 0% 23%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar: 0 0% 13%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 48 100% 62%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 20%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 22%;
+    --sidebar-ring: 240 4.9% 83.9%;
+    /* Font sizes - themeable */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+    --font-size-6xl: 3.75rem;
+    --font-size-7xl: 4.5rem;
+    --font-size-8xl: 6rem;
+    --font-size-9xl: 8rem;
+  }
+
+  .light {
+    --background: 0 0% 89.4%;
+    --success: 142 70% 28%;
+    --warning: 32 95% 34%;
+    --info: 214 85% 40%;
+    --danger: 0 72% 45%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 92%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 92%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 86%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 0 0% 86%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 0 0% 86%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 83%;
+    --input: 0 0% 83%;
+    --ring: 240 5.9% 10%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --sidebar: 0 0% 89.4%;
+    --sidebar-foreground: 240 10% 3.9%;
+    --sidebar-primary: 48 100% 62%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 86%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 0 0% 83%;
+    --sidebar-ring: 240 5.9% 10%;
+    /* Font sizes - themeable */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+    --font-size-6xl: 3.75rem;
+    --font-size-7xl: 4.5rem;
+    --font-size-8xl: 6rem;
+    --font-size-9xl: 8rem;
+  }
+
+  .grey {
+    --background: 0 0% 20%;
+    --success: 142 60% 50%;
+    --warning: 38 92% 56%;
+    --info: 210 90% 64%;
+    --danger: 0 78% 64%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 25%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 25%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 0 0% 40%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 30%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 30%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 0 0% 30%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 35%;
+    --input: 0 0% 35%;
+    --ring: 0 0% 60%;
+    --chart-1: 220 70% 60%;
+    --chart-2: 160 60% 55%;
+    --chart-3: 30 80% 65%;
+    --chart-4: 280 65% 70%;
+    --chart-5: 340 75% 65%;
+    --sidebar: 0 0% 18%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 48 100% 62%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 30%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 35%;
+    --sidebar-ring: 0 0% 60%;
+    /* Font sizes - themeable */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+    --font-size-6xl: 3.75rem;
+    --font-size-7xl: 4.5rem;
+    --font-size-8xl: 6rem;
+    --font-size-9xl: 8rem;
+  }
+
+  /* League theme – The League [TLEA] style: space-black background, gold accents */
+  .league {
+    --background: 226 44% 7%;
+    --success: 142 60% 50%;
+    --warning: 38 92% 56%;
+    --info: 210 90% 64%;
+    --danger: 0 78% 64%;
+    --foreground: 0 0% 100%;
+    --card: 221 32% 15%;
+    --card-foreground: 0 0% 100%;
+    --popover: 221 32% 15%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 46 65% 52%;
+    --primary-foreground: 226 44% 7%;
+    --secondary: 226 33% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 221 32% 18%;
+    --muted-foreground: 215 31% 78%;
+    --accent: 221 32% 22%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 221 28% 22%;
+    --input: 221 28% 22%;
+    --ring: 46 65% 52%;
+    --chart-1: 46 65% 52%;
+    --chart-2: 221 32% 35%;
+    --chart-3: 46 85% 60%;
+    --chart-4: 221 40% 40%;
+    --chart-5: 46 80% 65%;
+    --sidebar: 226 33% 10%;
+    --sidebar-foreground: 215 25% 78%;
+    --sidebar-primary: 46 72% 58%;
+    --sidebar-primary-foreground: 226 44% 7%;
+    --sidebar-accent: 221 32% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 221 28% 22%;
+    --sidebar-ring: 46 72% 58%;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+    --font-size-6xl: 3.75rem;
+    --font-size-7xl: 4.5rem;
+    --font-size-8xl: 6rem;
+    --font-size-9xl: 8rem;
+  }
+
+
+  .classic {
+    --background: 0 0% 15%;
+    --success: 142 60% 50%;
+    --warning: 38 92% 56%;
+    --info: 210 90% 64%;
+    --danger: 0 78% 64%;
+    --foreground: 0 0% 90%;
+    --card: 0 0% 20%;
+    --card-foreground: 0 0% 90%;
+    --popover: 0 0% 20%;
+    --popover-foreground: 0 0% 90%;
+    --primary: 0 0% 40%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 25%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 25%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 50 100% 60%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 30%;
+    --input: 0 0% 30%;
+    --ring: 50 100% 60%;
+    --chart-1: 50 100% 60%;
+    --chart-2: 160 60% 55%;
+    --chart-3: 30 80% 65%;
+    --chart-4: 280 65% 70%;
+    --chart-5: 340 75% 65%;
+    --sidebar: 0 0% 18%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 48 100% 62%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 25%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 0% 30%;
+    --sidebar-ring: 50 100% 60%;
+    /* Font sizes - themeable */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+    --font-size-6xl: 3.75rem;
+    --font-size-7xl: 4.5rem;
+    --font-size-8xl: 6rem;
+    --font-size-9xl: 8rem;
+  }
+
+  /* Classic theme header styling - yellow header like old pages */
+  .classic header,
+  .classic header.bg-card,
+  .classic header.sticky {
+    background-color: #ffcc4d !important;
+    border-bottom-color: #e6b73a !important;
+  }
+
+  .classic header .text-foreground,
+  .classic header .text-primary,
+  .classic header span {
+    color: #070707 !important;
+  }
+
+  .classic header button,
+  .classic header [role="button"],
+  .classic header svg {
+    color: #070707 !important;
+  }
+
+  .classic header button:hover,
+  .classic header [role="button"]:hover {
+    background-color: #e6b73a !important;
+  }
+
+  .classic header .text-muted-foreground {
+    color: #6d6d6d !important;
+  }
+
+  /* League theme header – dark nav with gold border and accents (The League [TLEA] style) */
+  .league header,
+  .league header.bg-card,
+  .league header.sticky,
+  .league header[class*="border-b"] {
+    background: rgba(10, 14, 26, 0.98) !important;
+    border-bottom-color: rgba(212, 175, 55, 0.25) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  .league header .text-foreground,
+  .league header span:not(.text-muted-foreground) {
+    color: hsl(0 0% 100%) !important;
+  }
+
+  .league header .text-primary,
+  .league header a.text-foreground:hover {
+    color: #d4af37 !important;
+  }
+
+  .league header button,
+  .league header [role="button"],
+  .league header svg {
+    color: hsl(0 0% 100%) !important;
+  }
+
+  .league header button:hover,
+  .league header [role="button"]:hover {
+    background-color: rgba(212, 175, 55, 0.15) !important;
+    color: #d4af37 !important;
+  }
+
+  .league header .text-muted-foreground {
+    color: #b8c5d6 !important;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+}
+
+/* League embed header – global (no layer) so it always wins over scoped/layout CSS */
+.embed-root.league .embed-header a.embed-brand {
+  color: #d4af37 !important;
+}
+.embed-root.league .embed-header a.embed-brand .embed-brand-text,
+.embed-root.league .embed-header a.embed-brand .embed-brand-server {
+  color: #d4af37 !important;
+}
+.embed-root.league .embed-header a.embed-brand .embed-brand-sep {
+  color: #ffffff !important;
+}
+.embed-root.league .embed-header a.embed-brand .embed-brand-sub {
+  color: #d9d9d9 !important;
+}
+.embed-root.league .embed-header a.embed-brand:hover .embed-brand-text,
+.embed-root.league .embed-header a.embed-brand:hover .embed-brand-server {
+  color: #e6c04a !important;
+}
+.embed-root.league .embed-header a.embed-brand:hover .embed-brand-sep {
+  color: #ffffff !important;
+}
+
+@layer base {
+  
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  /* Native select/option: always use the currently applied theme (dark, light, grey, league, classic, custom).
+   * Uses CSS variables so whichever theme class/vars are on html/body win. !important ensures theme
+   * wins over utility classes like bg-transparent. */
+  select {
+    background-color: hsl(var(--background)) !important;
+    color: hsl(var(--foreground)) !important;
+    border-color: hsl(var(--border)) !important;
+  }
+  select option {
+    background-color: hsl(var(--background)) !important;
+    color: hsl(var(--foreground)) !important;
+  }
+  select:focus {
+    outline: none;
+    border-color: hsl(var(--ring)) !important;
+    box-shadow: 0 0 0 2px hsl(var(--ring) / 0.2);
+  }
+  select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Global scrollbar styling – matches theme (muted track, muted-foreground thumb) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.6) hsl(var(--muted));
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: var(--radius-sm, 4px);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.6);
+    border-radius: var(--radius-sm, 4px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.8);
+  }
+  *::-webkit-scrollbar-corner {
+    background: hsl(var(--muted));
+  }
+
+  /* Fix sidebar positioning to not overlap header - target ALL possible fixed sidebar containers */
+  .sidebar-with-header .fixed.inset-y-0,
+  .sidebar-with-header div.fixed[class*="inset-y-0"],
+  .sidebar-with-header [data-side="left"].fixed,
+  .sidebar-with-header [data-side="right"].fixed {
+    top: 4rem !important;
+    bottom: 0 !important;
+    height: calc(100vh - 4rem) !important;
+    inset-y: unset !important;
+  }
+  
+  /* Also fix the inner sidebar container - ensure correct height and zinc background */
+  .sidebar-with-header [data-sidebar="sidebar"] {
+    height: 100% !important;
+    background-color: hsl(var(--sidebar)) !important;
+  }
+
+  .dashboard-shell .dashboard-header-shell {
+    border-bottom: 1px solid hsl(var(--border)) !important;
+    box-shadow: none !important;
+  }
+  
+  /* Hide the spacer div that creates blank space - multiple selectors to catch it */
+  .sidebar-with-header .group.peer > div.relative.h-svh,
+  .sidebar-with-header .group.peer > div:first-child.relative {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  /* Fix Sidebar.Inset to respect sidebar width and remove top margin */
+  .sidebar-with-header main {
+    margin-top: 0 !important;
+    margin-left: var(--sidebar-width, 16rem) !important;
+    transition: margin-left 200ms ease-linear;
+    width: calc(100% - var(--sidebar-width, 16rem)) !important;
+    max-width: calc(100% - var(--sidebar-width, 16rem)) !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+  }
+
+  /* Ops console: sidebar not mounted — remove reserved rail (see .sidebar-with-header main above) */
+  .sidebar-with-header.ops-no-sidebar-gutter main {
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Remove - handled in DashboardSidebar.svelte */
+  
+  /* When sidebar is collapsed, adjust margin */
+  .sidebar-with-header .group[data-state="collapsed"] ~ main,
+  .sidebar-with-header .group.peer[data-state="collapsed"] ~ main {
+    margin-left: var(--sidebar-width-icon, 3rem) !important;
+    width: calc(100% - var(--sidebar-width-icon, 3rem)) !important;
+    max-width: calc(100% - var(--sidebar-width-icon, 3rem)) !important;
+  }
+
+  /* On narrow screens: auto-collapse sidebar but keep the icon width margin */
+  @media (max-width: 767px) {
+    /* Hide the Sheet overlay that appears on mobile - we want the sidebar always visible */
+    .sidebar-with-header [data-mobile="true"],
+    .sidebar-with-header [data-sidebar="sidebar"][data-mobile="true"],
+    .sidebar-with-header [role="dialog"][data-state],
+    .sidebar-with-header [data-state][data-mobile="true"] {
+      display: none !important;
+    }
+    
+    /* Force sidebar wrapper to always be visible (override hidden md:block from sidebar.svelte line 57) */
+    /* Use attribute selector to catch all variations */
+    .sidebar-with-header .group.peer,
+    .sidebar-with-header .group.peer.hidden,
+    .sidebar-with-header .text-sidebar-foreground.group.peer,
+    .sidebar-with-header .text-sidebar-foreground.group.peer.hidden,
+    .sidebar-with-header div[class*="group"][class*="peer"][class*="hidden"],
+    .sidebar-with-header div.group.peer[class*="hidden"] {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+    
+    /* Force the fixed sidebar container to always be visible (override hidden ... md:flex from sidebar.svelte line 76) */
+    .sidebar-with-header .group.peer > div.fixed,
+    .sidebar-with-header .group.peer > div.fixed.hidden,
+    .sidebar-with-header .group.peer > div[class*="fixed"][class*="hidden"],
+    .sidebar-with-header div.group.peer > div[class*="fixed"][class*="hidden"],
+    .sidebar-with-header div[class*="fixed"][class*="inset-y-0"][class*="hidden"] {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+    
+    /* On mobile, override sidebar width based on state */
+    /* When collapsed: use icon width */
+    .sidebar-with-header .group.peer[data-state="collapsed"] > div.relative,
+    .sidebar-with-header .group.peer[data-collapsible="icon"] > div.relative {
+      width: var(--sidebar-width-icon, 3rem) !important;
+    }
+    
+    .sidebar-with-header .group.peer[data-state="collapsed"] > div.fixed,
+    .sidebar-with-header .group.peer[data-collapsible="icon"] > div.fixed {
+      width: var(--sidebar-width-icon, 3rem) !important;
+    }
+    
+    /* When expanded: use full width */
+    .sidebar-with-header .group.peer[data-state="expanded"] > div.relative,
+    .sidebar-with-header .group.peer[data-state="expanded"] > div.fixed {
+      width: var(--sidebar-width, 16rem) !important;
+    }
+    
+    /* Adjust content margin based on sidebar state */
+    /* When sidebar is collapsed, use icon width margin */
+    .sidebar-with-header .group.peer[data-state="collapsed"] ~ main {
+      margin-left: var(--sidebar-width-icon, 3rem) !important;
+    }
+    
+    /* When sidebar is expanded, use full width margin */
+    .sidebar-with-header .group.peer[data-state="expanded"] ~ main {
+      margin-left: var(--sidebar-width, 16rem) !important;
+    }
+    
+    /* Allow horizontal scrolling on mobile/narrow screens */
+    .sidebar-with-header main {
+      overflow-x: auto !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    }
+    
+    /* Ensure content can overflow horizontally */
+    .sidebar-with-header main > * {
+      min-width: 0; /* Allow flex items to shrink below content size */
+    }
+
+    .sidebar-with-header.ops-no-sidebar-gutter main {
+      margin-left: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+  
+  /* Hide text in sidebar menu buttons when collapsed */
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="menu-button"] > a > span:last-child,
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="menu-button"] > span:last-child {
+    display: none !important;
+  }
+  
+  /* Hide group labels when collapsed */
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="group-label"] {
+    opacity: 0 !important;
+    margin-top: -2rem !important;
+  }
+  
+  /* Center menu buttons when collapsed */
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="menu-button"] {
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="menu-button"] > a {
+    justify-content: center !important;
+    width: 100% !important;
+  }
+  
+  /* Ensure sidebar menu buttons have proper hover states */
+  .sidebar-with-header [data-sidebar="menu-button"]:hover {
+    background-color: hsl(var(--sidebar-accent)) !important;
+    color: hsl(var(--sidebar-accent-foreground)) !important;
+  }
+  
+  /* Ensure links inside menu buttons don't block hover */
+  .sidebar-with-header [data-sidebar="menu-button"] > a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .sidebar-with-header [data-sidebar="menu-button"] > a:hover {
+    background-color: transparent !important;
+  }
+  
+  /* Increase sidebar menu button padding and text size */
+  .sidebar-with-header [data-sidebar="menu-button"] {
+    padding: 0.625rem 0.75rem !important;
+    min-height: 2.5rem !important;
+  }
+  
+  /* Increase group label text size */
+  .sidebar-with-header [data-sidebar="group-label"] {
+    font-size: 0.875rem !important;
+    padding: 0.5rem 0.75rem !important;
+  }
+  
+  /* Keep icons 16px when collapsed - consistent with expanded */
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="menu-button"] svg,
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="menu-button"] > a > svg {
+    width: 1rem !important; /* 16px */
+    height: 1rem !important; /* 16px */
+    min-width: 1rem !important;
+    min-height: 1rem !important;
+    margin: 0 auto !important;
+  }
+  
+  /* Keep icons 16px when expanded - consistent with collapsed */
+  .sidebar-with-header [data-sidebar="menu-button"] svg,
+  .sidebar-with-header [data-sidebar="menu-button"] > a > svg {
+    width: 1rem !important; /* 16px */
+    height: 1rem !important; /* 16px */
+    min-width: 1rem !important;
+    min-height: 1rem !important;
+  }
+  
+  /* Center the toggle button in footer when collapsed */
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="footer"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 0.5rem 0 !important;
+  }
+  
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="footer"] > div {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+  
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="footer"] button {
+    width: auto !important;
+    min-width: auto !important;
+  }
+  
+  /* Make avatar 24px in both collapsed and expanded views */
+  .sidebar-with-header [data-sidebar="footer"] [data-radix-avatar-root],
+  .sidebar-with-header [data-sidebar="footer"] .h-6 {
+    height: 1.5rem !important; /* 24px */
+    width: 1.5rem !important;
+    min-width: 1.5rem !important;
+    min-height: 1.5rem !important;
+    flex-shrink: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+  
+  /* Ensure collapsed view also uses 24px */
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="footer"] [data-radix-avatar-root],
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="footer"] .h-6 {
+    height: 1.5rem !important; /* 24px */
+    width: 1.5rem !important;
+    min-width: 1.5rem !important;
+    min-height: 1.5rem !important;
+    flex-shrink: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+  
+  /* Ensure the dropdown trigger doesn't stretch the avatar */
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="footer"] button[data-radix-dropdown-menu-trigger] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  
+  /* Ensure server select dropdown is visible even when sidebar is collapsed */
+  .sidebar-with-header [data-sidebar="header"] {
+    overflow: visible !important;
+  }
+  
+  .sidebar-with-header [data-sidebar="header"] [data-radix-popper-content-wrapper] {
+    z-index: 9999 !important;
+  }
+  
+  /* Ensure server select button is always visible */
+  .sidebar-with-header [data-sidebar="header"] button[data-radix-dropdown-trigger],
+  .sidebar-with-header [data-sidebar="header"] button[type="button"],
+  .sidebar-with-header [data-sidebar="header"] .w-full.justify-start {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    height: auto !important;
+    min-height: 3rem !important;
+  }
+  
+  /* When collapsed, show a simplified version of the server select */
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="header"] .w-full.justify-start {
+    width: auto !important;
+    min-width: 2rem !important;
+    padding: 0.5rem !important;
+  }
+  
+  /* Hide text in server select when collapsed, but keep button visible */
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="header"] .w-full.justify-start > div:not(:last-child),
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="header"] .w-full.justify-start > span {
+    display: none !important;
+  }
+  
+  /* Show only the chevron/icon when collapsed */
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="header"] .w-full.justify-start > svg:last-child,
+  .sidebar-with-header .group[data-collapsible="icon"] [data-sidebar="header"] .w-full.justify-start > span:last-child {
+    display: block !important;
+    margin: 0 !important;
+  }
+}
+
+/* Global font styles */
+body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Global button and link styles */
+.btn {
+  min-width: 110px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+  border: none;
+  cursor: pointer;
+  background: #666666;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  background: #777777;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.btn:disabled:hover {
+  background: #666666;
+  transform: none;
+}
+
+/* Button variants */
+.btn-primary {
+  background: #666666;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #777777;
+}
+
+.btn-success {
+  background: #43b936;
+  color: #ffffff;
+}
+
+.btn-success:hover {
+  background: #3aa32e;
+}
+
+.btn-danger {
+  background: #f44336;
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background: #e53935;
+}
+
+.btn-warning {
+  background: #ffcc4d;
+  color: #2a2a2a;
+}
+
+.btn-warning:hover {
+  background: #e6b73a;
+}
+
+/* Current/active page button */
+.btn.current-page {
+  background: #ffcc4d !important;
+  color: #2a2a2a !important;
+  border-color: #ffcc4d;
+  font-weight: 600;
+}
+
+.btn.current-page:hover {
+  background: #e6b73a !important;
+  border-color: #e6b73a;
+}
+
+.btn.current-page.disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+  background: #ffcc4d !important;
+}
+
+.btn.current-page.disabled:hover {
+  background: #ffcc4d !important;
+  transform: none;
+}
+
+/* Link styles */
+a.btn {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Ensure link buttons don't have default link styling */
+a.btn:hover,
+a.btn:focus,
+a.btn:active {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Button sizes */
+.btn-sm {
+  min-width: 80px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 0.9rem;
+}
+
+.btn-lg {
+  min-width: 140px;
+  height: 52px;
+  padding: 0 32px;
+  font-size: 1.1rem;
+}
+
+/* Button groups */
+.btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-group .btn {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 768px) {
+  .btn-group {
+    flex-direction: column;
+  }
+  
+  .btn-group .btn {
+    min-width: 100px;
+  }
+}
+
+/* Navigation button styles */
+.navItem.btn {
+  margin: 0 4px;
+  min-width: auto;
+  height: 44px;
+  padding: 0 16px;
+  font-size: 0.9rem;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  text-align: center !important;
+}
+
+.navItem.btn span,
+.navItem.btn a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  line-height: 1 !important;
+}
+
+/* Profile button styles */
+.profile-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.15s;
+}
+
+.profile-btn:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Profile section styling */
+.profileInfo {
+  background: #666666;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.15s;
+}
+
+.profileInfo:hover {
+  background: #777777;
+}
+
+.profile-content {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-dropdown {
+  position: relative;
+}
+
+.profile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #666666;
+  border-radius: 8px;
+  padding: 8px 0;
+  margin-top: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.profile-menu-item {
+  display: block;
+  padding: 8px 20px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.profile-menu-item:hover {
+  background: #777777;
+}
+
+/* Error button styles */
+.error .btn {
+  margin-top: 1rem;
+}
+
+/* driver.js roster tour — align with dashboard popover tokens + body font.
+   driver.css sets .driver-popover * { font-family: Helvetica... } and title uses font: shorthand; override with body + !important. */
+body .driver-popover,
+body .driver-popover * {
+  font-family: var(--font-sans) !important;
+}
+body .driver-popover {
+  background: hsl(var(--popover)) !important;
+  color: hsl(var(--popover-foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: var(--radius-lg, 0.5rem);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+body .driver-popover .driver-popover-title {
+  font-family: var(--font-sans) !important;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+body .driver-popover .driver-popover-description {
+  color: hsl(var(--muted-foreground));
+}
+body .driver-popover-footer button,
+body .driver-popover-navigation-btns button {
+  border-radius: var(--radius-md, 0.375rem);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+body .driver-popover-navigation-btns button {
+  border: 1px solid hsl(var(--input));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  padding: 0.375rem 0.75rem;
+  min-height: 2.25rem;
+}
+body .driver-popover-navigation-btns button:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+body .driver-popover-footer .driver-popover-close-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  padding: 0.375rem 0.5rem;
+  min-height: 2.25rem;
+}
+body .driver-popover-footer .driver-popover-close-btn:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+body .driver-popover-close-btn {
+  color: hsl(var(--muted-foreground));
+}

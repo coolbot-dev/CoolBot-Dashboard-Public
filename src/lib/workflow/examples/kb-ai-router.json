@@ -1,0 +1,33 @@
+{
+  "name": "KB AI Router",
+  "description": "Listen for support phrases and route the conversation toward KB-backed help.",
+  "type": "MESSAGE_CONTENT",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "message_content_start",
+      "data": {
+        "trigger_strings": ["how do i", "where can i find", "faq", "help with"]
+      },
+      "position": { "x": 220, "y": 220 }
+    },
+    {
+      "id": "reply_1",
+      "type": "send_reply",
+      "data": {
+        "message": "I found a likely help path for that. Check the knowledge base first, then mention me again if you want a guild-memory answer with citations."
+      },
+      "position": { "x": 470, "y": 220 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "reply_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}

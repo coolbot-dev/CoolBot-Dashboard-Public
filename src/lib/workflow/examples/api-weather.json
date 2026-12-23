@@ -1,0 +1,96 @@
+{
+  "name": "Weather API Example",
+  "description": "Fetches weather data from an API and displays it",
+  "type": "SLASH_COMMAND",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "command_start",
+      "data": {
+        "blockType": "command_start",
+        "name": "weather",
+        "description": "Get weather information",
+        "options": [
+          {
+            "name": "city",
+            "description": "City name",
+            "type": "string",
+            "required": true
+          }
+        ]
+      },
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "api_1",
+      "type": "api_request",
+      "data": {
+        "blockType": "api_request",
+        "url": "https://api.openweathermap.org/data/2.5/weather?q={{command_start.options.city}}&appid=YOUR_API_KEY",
+        "method": "GET"
+      },
+      "position": { "x": 450, "y": 250 }
+    },
+    {
+      "id": "parse_1",
+      "type": "json_parse",
+      "data": {
+        "blockType": "json_parse",
+        "json": "{{api_request.response}}",
+        "dynamicOutputs": [
+          {
+            "id": "output_1",
+            "name": "temperature",
+            "jsonPath": "$.main.temp",
+            "dataType": "number"
+          },
+          {
+            "id": "output_2",
+            "name": "description",
+            "jsonPath": "$.weather[0].description",
+            "dataType": "string"
+          }
+        ]
+      },
+      "position": { "x": 650, "y": 250 }
+    },
+    {
+      "id": "reply_1",
+      "type": "send_reply",
+      "data": {
+        "blockType": "send_reply",
+        "use_embed": true,
+        "embed_title": "Weather in {{command_start.options.city}}",
+        "embed_description": "**Temperature:** {{json_parse.temperature}} K\n**Condition:** {{json_parse.description}}",
+        "embed_color": "#3B82F6"
+      },
+      "position": { "x": 850, "y": 250 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "api_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e2",
+      "source": "api_1",
+      "target": "parse_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e3",
+      "source": "parse_1",
+      "target": "reply_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}

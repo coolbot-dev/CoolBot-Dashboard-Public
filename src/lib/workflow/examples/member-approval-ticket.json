@@ -1,0 +1,51 @@
+{
+  "name": "Member Approval Ticket",
+  "description": "When a member joins, open an approval ticket for them and alert the approvals channel so staff can review them.",
+  "type": "GUILD_MEMBER_JOIN",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "guild_join_start",
+      "data": {},
+      "position": { "x": 220, "y": 220 }
+    },
+    {
+      "id": "ticket_1",
+      "type": "create_ticket",
+      "data": {
+        "categoryId": "{{global.default_ticket_category_id}}",
+        "requesterUserId": "{{user.id}}",
+        "subject": "Member approval for {{user.name}}",
+        "openMessageOverride": "Welcome to {{guild.name}}, {{user.mention}}. Staff will review your approval here shortly."
+      },
+      "position": { "x": 500, "y": 220 }
+    },
+    {
+      "id": "notify_1",
+      "type": "send_message",
+      "data": {
+        "channel_id": "{{global.approval_queue_channel_id}}",
+        "message": "Approval ticket #{{create_ticket.ticketNumber}} opened for {{user.mention}}. Review it in <#{{create_ticket.ticketChannelId}}>."
+      },
+      "position": { "x": 780, "y": 220 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "ticket_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e2",
+      "source": "ticket_1",
+      "target": "notify_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}

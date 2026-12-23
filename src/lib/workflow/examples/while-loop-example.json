@@ -1,0 +1,109 @@
+{
+  "name": "While Loop Example",
+  "description": "Counts down from 5 using a while loop",
+  "type": "SLASH_COMMAND",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "command_start",
+      "data": {
+        "blockType": "command_start",
+        "name": "countdown",
+        "description": "Countdown example using while loop"
+      },
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "set_var_1",
+      "type": "set_variable",
+      "data": {
+        "blockType": "set_variable",
+        "name": "counter",
+        "value": "5",
+        "scope": "workflow"
+      },
+      "position": { "x": 450, "y": 250 }
+    },
+    {
+      "id": "loop_1",
+      "type": "while",
+      "data": {
+        "blockType": "while",
+        "condition": "{% if vars.counter > 0 %}true{% else %}false{% endif %}"
+      },
+      "position": { "x": 650, "y": 250 },
+      "subgraph": {
+        "nodes": [
+          {
+            "id": "loop_reply_1",
+            "type": "send_reply",
+            "data": {
+              "blockType": "send_reply",
+              "message": "Count: {{vars.counter}}",
+              "ephemeral": true
+            },
+            "position": { "x": 250, "y": 150 }
+          },
+          {
+            "id": "loop_set_1",
+            "type": "set_variable",
+            "data": {
+              "blockType": "set_variable",
+              "name": "counter",
+              "value": "{{vars.counter | minus: 1}}",
+              "scope": "workflow"
+            },
+            "position": { "x": 250, "y": 350 }
+          }
+        ],
+        "edges": [
+          {
+            "id": "loop_e1",
+            "source": "loop_reply_1",
+            "target": "loop_set_1",
+            "sourceHandle": "next",
+            "targetHandle": null,
+            "type": "flow"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reply_1",
+      "type": "send_reply",
+      "data": {
+        "blockType": "send_reply",
+        "message": "Countdown complete!",
+        "ephemeral": true
+      },
+      "position": { "x": 850, "y": 250 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "set_var_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e2",
+      "source": "set_var_1",
+      "target": "loop_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e3",
+      "source": "loop_1",
+      "target": "reply_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}
+

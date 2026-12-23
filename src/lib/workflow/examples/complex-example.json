@@ -1,0 +1,198 @@
+{
+  "name": "Complex Workflow Example",
+  "description": "A complex workflow demonstrating multiple features: API calls, conditionals, variables, and embeds",
+  "type": "SLASH_COMMAND",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "command_start",
+      "data": {
+        "blockType": "command_start",
+        "name": "user-info",
+        "description": "Get detailed user information",
+        "options": [
+          {
+            "name": "user",
+            "description": "The user to look up",
+            "type": "user",
+            "required": false
+          }
+        ]
+      },
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "if_1",
+      "type": "if",
+      "data": {
+        "blockType": "if",
+        "condition": "{% if command_start.options.user %}true{% else %}false{% endif %}"
+      },
+      "position": { "x": 450, "y": 250 }
+    },
+    {
+      "id": "set_var_1",
+      "type": "set_variable",
+      "data": {
+        "blockType": "set_variable",
+        "name": "target_user",
+        "value": "{{command_start.options.user}}",
+        "scope": "workflow"
+      },
+      "position": { "x": 650, "y": 150 }
+    },
+    {
+      "id": "set_var_2",
+      "type": "set_variable",
+      "data": {
+        "blockType": "set_variable",
+        "name": "target_user",
+        "value": "{{user.id}}",
+        "scope": "workflow"
+      },
+      "position": { "x": 650, "y": 350 }
+    },
+    {
+      "id": "api_1",
+      "type": "api_request",
+      "data": {
+        "blockType": "api_request",
+        "url": "https://api.example.com/user/{{vars.target_user}}",
+        "method": "GET",
+        "headers": "{\"Authorization\": \"Bearer YOUR_TOKEN\"}"
+      },
+      "position": { "x": 850, "y": 250 }
+    },
+    {
+      "id": "parse_1",
+      "type": "json_parse",
+      "data": {
+        "blockType": "json_parse",
+        "json": "{{api_request.response}}",
+        "dynamicOutputs": [
+          {
+            "id": "output_1",
+            "name": "username",
+            "jsonPath": "$.username",
+            "dataType": "string"
+          },
+          {
+            "id": "output_2",
+            "name": "level",
+            "jsonPath": "$.level",
+            "dataType": "number"
+          }
+        ]
+      },
+      "position": { "x": 1050, "y": 250 }
+    },
+    {
+      "id": "if_2",
+      "type": "if",
+      "data": {
+        "blockType": "if",
+        "condition": "{% if json_parse.level >= 10 %}true{% else %}false{% endif %}"
+      },
+      "position": { "x": 1250, "y": 250 }
+    },
+    {
+      "id": "reply_1",
+      "type": "send_reply",
+      "data": {
+        "blockType": "send_reply",
+        "use_embed": true,
+        "embed_title": "User Info: {{json_parse.username}}",
+        "embed_description": "**Level:** {{json_parse.level}}\n**Status:** Advanced User",
+        "embed_color": "#22C55E"
+      },
+      "position": { "x": 1450, "y": 150 }
+    },
+    {
+      "id": "reply_2",
+      "type": "send_reply",
+      "data": {
+        "blockType": "send_reply",
+        "use_embed": true,
+        "embed_title": "User Info: {{json_parse.username}}",
+        "embed_description": "**Level:** {{json_parse.level}}\n**Status:** Regular User",
+        "embed_color": "#F59E0B"
+      },
+      "position": { "x": 1450, "y": 350 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "if_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e2",
+      "source": "if_1",
+      "target": "set_var_1",
+      "sourceHandle": "true",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e3",
+      "source": "if_1",
+      "target": "set_var_2",
+      "sourceHandle": "false",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e4",
+      "source": "set_var_1",
+      "target": "api_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e5",
+      "source": "set_var_2",
+      "target": "api_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e6",
+      "source": "api_1",
+      "target": "parse_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e7",
+      "source": "parse_1",
+      "target": "if_2",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e8",
+      "source": "if_2",
+      "target": "reply_1",
+      "sourceHandle": "true",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e9",
+      "source": "if_2",
+      "target": "reply_2",
+      "sourceHandle": "false",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}
+

@@ -1,0 +1,107 @@
+{
+  "name": "Conditional Role Assignment",
+  "description": "Assigns a role if user doesn't have it, otherwise removes it",
+  "type": "SLASH_COMMAND",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "command_start",
+      "data": {
+        "blockType": "command_start",
+        "name": "toggle-role",
+        "description": "Toggle a role on yourself",
+        "options": [
+          {
+            "name": "role",
+            "description": "The role to toggle",
+            "type": "role",
+            "required": true
+          }
+        ]
+      },
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "if_1",
+      "type": "if",
+      "data": {
+        "blockType": "if",
+        "condition": "{% if user.roles contains command_start.options.role %}false{% else %}true{% endif %}"
+      },
+      "position": { "x": 450, "y": 250 }
+    },
+    {
+      "id": "add_role_1",
+      "type": "add_role",
+      "data": {
+        "blockType": "add_role",
+        "user_id": "{{user.id}}",
+        "role_id": "{{command_start.options.role}}"
+      },
+      "position": { "x": 650, "y": 150 }
+    },
+    {
+      "id": "remove_role_1",
+      "type": "remove_role",
+      "data": {
+        "blockType": "remove_role",
+        "user_id": "{{user.id}}",
+        "role_id": "{{command_start.options.role}}"
+      },
+      "position": { "x": 650, "y": 350 }
+    },
+    {
+      "id": "reply_1",
+      "type": "send_reply",
+      "data": {
+        "blockType": "send_reply",
+        "message": "Role toggled successfully!",
+        "ephemeral": true
+      },
+      "position": { "x": 850, "y": 250 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "if_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e2",
+      "source": "if_1",
+      "target": "add_role_1",
+      "sourceHandle": "true",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e3",
+      "source": "if_1",
+      "target": "remove_role_1",
+      "sourceHandle": "false",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e4",
+      "source": "add_role_1",
+      "target": "reply_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e5",
+      "source": "remove_role_1",
+      "target": "reply_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}
+

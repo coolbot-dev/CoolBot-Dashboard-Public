@@ -1,0 +1,213 @@
+/* CCU community browse — grid cards, list thumbs, purchase dialog (domain visuals) */
+
+.ccu-list-thumb {
+	width: 3.5rem;
+	height: 2.25rem;
+	border-radius: calc(var(--radius) - 2px);
+	overflow: hidden;
+	background: var(--grad);
+	position: relative;
+}
+
+.ccu-list-thumb img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ccu-list-thumb-ph {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: var(--ph);
+}
+
+.ccu-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	gap: 0.8rem;
+}
+
+.ccu-grid .card {
+	position: relative;
+	border: 1px solid hsl(var(--border));
+	border-radius: calc(var(--radius) + 4px);
+	overflow: hidden;
+	background: hsl(var(--card));
+	color: hsl(var(--card-foreground));
+	transition:
+		transform 0.15s ease,
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.ccu-grid .card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px hsl(var(--foreground) / 0.06);
+}
+
+.ccu-grid .card-hit {
+	position: absolute;
+	inset: 0;
+	z-index: 4;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: inherit;
+	background: transparent;
+	cursor: pointer;
+}
+
+.ccu-grid .card-hit:focus-visible {
+	outline: 2px solid hsl(var(--ring));
+	outline-offset: 2px;
+}
+
+.ccu-grid .card-layer {
+	position: relative;
+	z-index: 1;
+	pointer-events: none;
+}
+
+.ccu-grid .visual {
+	aspect-ratio: 16 / 10;
+	background: var(--grad);
+	position: relative;
+}
+
+.ccu-grid .img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ccu-grid .ph {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	color: var(--ph);
+}
+
+.ccu-grid .body {
+	padding: 0.75rem;
+	display: grid;
+	gap: 0.45rem;
+}
+
+.ccu-grid .path {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	font-size: 0.8125rem;
+	flex-wrap: wrap;
+}
+
+.ccu-grid .seller-line,
+.ccu-grid .title-line {
+	margin: 0;
+	font-size: 0.75rem;
+	line-height: 1.35;
+	color: hsl(var(--muted-foreground));
+}
+
+.ccu-grid .details {
+	margin: 0.15rem 0 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0.25rem 0.75rem;
+	font-size: 0.8125rem;
+}
+
+.ccu-grid .details dt {
+	margin: 0;
+	color: hsl(var(--muted-foreground));
+}
+
+.ccu-grid .details dd {
+	margin: 0;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.ccu-grid .purchase-main {
+	font-weight: 600;
+}
+
+.purchase-dlg {
+	margin: auto;
+	max-width: min(100vw - 2rem, 28rem);
+	border: 1px solid hsl(var(--border));
+	border-radius: calc(var(--radius) + 4px);
+	padding: 0;
+	background: hsl(var(--popover));
+	color: hsl(var(--popover-foreground));
+	box-shadow: 0 1.25rem 2.5rem hsl(var(--foreground) / 0.12);
+}
+
+.purchase-dlg::backdrop {
+	background: hsl(var(--foreground) / 0.25);
+}
+
+.purchase-dlg-panel {
+	padding: 1.15rem 1.2rem 1.2rem;
+}
+
+.purchase-dlg-title {
+	margin: 0 0 0.45rem;
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.purchase-dlg-hint {
+	margin: 0 0 0.75rem;
+	font-size: 0.8125rem;
+	line-height: 1.45;
+	color: hsl(var(--muted-foreground));
+}
+
+.purchase-dlg-msg {
+	margin: 0 0 1rem;
+	padding: 0.65rem 0.75rem;
+	border-radius: calc(var(--radius) - 2px);
+	background: hsl(var(--muted));
+	border: 1px solid hsl(var(--border));
+	font-size: 0.8125rem;
+	line-height: 1.45;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.purchase-dlg-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	justify-content: flex-end;
+}
+
+.purchase-dlg-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.45rem 0.85rem;
+	border-radius: calc(var(--radius) - 2px);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	cursor: pointer;
+	border: 1px solid hsl(var(--border));
+	background: hsl(var(--secondary));
+	color: hsl(var(--secondary-foreground));
+	text-decoration: none;
+}
+
+.purchase-dlg-btn--primary {
+	background: #5865f2;
+	border-color: color-mix(in srgb, #5865f2 80%, #000);
+	color: #fff;
+}

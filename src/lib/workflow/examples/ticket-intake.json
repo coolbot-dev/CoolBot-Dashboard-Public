@@ -1,0 +1,67 @@
+{
+  "name": "Ticket Intake",
+  "description": "Create a support ticket for a selected member and confirm the intake back to the staff member who ran it.",
+  "type": "SLASH_COMMAND",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "command_start",
+      "data": {
+        "name": "ticket-intake",
+        "description": "Open a support ticket for a member",
+        "options": [
+          {
+            "name": "member",
+            "description": "Member to open the ticket for",
+            "type": "user",
+            "required": true
+          },
+          {
+            "name": "subject",
+            "description": "What is the ticket about?",
+            "type": "string",
+            "required": false
+          }
+        ]
+      },
+      "position": { "x": 220, "y": 220 }
+    },
+    {
+      "id": "ticket_1",
+      "type": "create_ticket",
+      "data": {
+        "categoryId": "{{global.default_ticket_category_id}}",
+        "requesterUserId": "{{command_start.member}}",
+        "subject": "{{command_start.subject}}",
+        "openMessageOverride": "Thanks for reaching out, {{ticket.requesterName}}. A staff member will be with you shortly."
+      },
+      "position": { "x": 470, "y": 220 }
+    },
+    {
+      "id": "reply_1",
+      "type": "send_reply",
+      "data": {
+        "message": "Created ticket #{{create_ticket.ticketNumber}} for {{command_start.member}}."
+      },
+      "position": { "x": 720, "y": 220 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "ticket_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e2",
+      "source": "ticket_1",
+      "target": "reply_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}

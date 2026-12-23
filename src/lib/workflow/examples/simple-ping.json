@@ -1,0 +1,34 @@
+{
+  "name": "Simple Ping",
+  "description": "A basic ping command that responds with 'Pong!'",
+  "type": "SLASH_COMMAND",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "command_start",
+      "data": {
+        "name": "ping",
+        "description": "A simple ping command"
+      },
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "reply_1",
+      "type": "send_reply",
+      "data": {
+        "message": "Pong!"
+      },
+      "position": { "x": 450, "y": 250 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "reply_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}

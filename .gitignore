@@ -1,0 +1,37 @@
+# Public source and project metadata
+/*
+!/.gitattributes
+!/.gitignore
+!/LICENSE
+!/LICENSES/
+!/README.md
+!/src/
+
+# Dashboard build and assets
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vercel.json
+!/vite.config.js
+!/svelte.config.js
+!/tailwind.config.js
+!/postcss.config.js
+!/static/
+
+# Local files inside source directories
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.log
+.DS_Store
+sc_global.ini
+/src/**/*.md
+
+# Local catalog data
+/src/lib/ccus/local/
+/src/lib/ccus/ccuCatalog.generated.ts
+/src/lib/ccus/ccus_*.csv

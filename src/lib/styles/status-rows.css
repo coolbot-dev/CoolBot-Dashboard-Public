@@ -1,0 +1,41 @@
+/* Status row accents for list tables (roster, poll, etc.).
+   Colors come from the semantic tokens so every theme stays consistent. */
+.status-linked,
+.status-instance {
+	border-left: 3px solid hsl(var(--success));
+	background-color: hsl(var(--success) / 0.08);
+}
+
+.status-linked:hover,
+.status-instance:hover {
+	background-color: hsl(var(--success) / 0.14);
+}
+
+.status-draft {
+	border-left: 3px solid hsl(var(--warning));
+	background-color: hsl(var(--warning) / 0.08);
+}
+
+.status-draft:hover {
+	background-color: hsl(var(--warning) / 0.14);
+}
+
+.status-template {
+	border-left: 3px solid hsl(var(--info));
+	background-color: hsl(var(--info) / 0.08);
+}
+
+.status-template:hover {
+	background-color: hsl(var(--info) / 0.14);
+}
+
+.status-archived,
+.status-closed {
+	border-left: 3px solid hsl(var(--muted-foreground) / 0.6);
+	background-color: hsl(var(--muted-foreground) / 0.06);
+}
+
+.status-archived:hover,
+.status-closed:hover {
+	background-color: hsl(var(--muted-foreground) / 0.12);
+}

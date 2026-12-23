@@ -1,0 +1,120 @@
+{
+  "name": "Variable Example",
+  "description": "Demonstrates setting and getting variables",
+  "type": "SLASH_COMMAND",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "command_start",
+      "data": {
+        "blockType": "command_start",
+        "name": "vars-demo",
+        "description": "Demonstrate variable usage"
+      },
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "set_var_1",
+      "type": "set_variable",
+      "data": {
+        "blockType": "set_variable",
+        "name": "greeting",
+        "value": "Hello, {{user.username}}!",
+        "scope": "workflow"
+      },
+      "position": { "x": 450, "y": 250 }
+    },
+    {
+      "id": "set_var_2",
+      "type": "set_variable",
+      "data": {
+        "blockType": "set_variable",
+        "name": "timestamp",
+        "value": "{{global.sys_current_timestamp_ms}}",
+        "scope": "workflow"
+      },
+      "position": { "x": 650, "y": 250 }
+    },
+    {
+      "id": "get_var_1",
+      "type": "get_variable",
+      "data": {
+        "blockType": "get_variable",
+        "name": "greeting"
+      },
+      "position": { "x": 850, "y": 150 }
+    },
+    {
+      "id": "get_var_2",
+      "type": "get_variable",
+      "data": {
+        "blockType": "get_variable",
+        "name": "timestamp"
+      },
+      "position": { "x": 850, "y": 350 }
+    },
+    {
+      "id": "reply_1",
+      "type": "send_reply",
+      "data": {
+        "blockType": "send_reply",
+        "use_embed": true,
+        "embed_title": "Variable Demo",
+        "embed_description": "**Greeting:** {{get_variable.value}}\n**Timestamp:** {{get_variable_2.value}}",
+        "embed_color": "#8B5CF6"
+      },
+      "position": { "x": 1050, "y": 250 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "set_var_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e2",
+      "source": "set_var_1",
+      "target": "set_var_2",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e3",
+      "source": "set_var_2",
+      "target": "get_var_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e4",
+      "source": "set_var_2",
+      "target": "get_var_2",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e5",
+      "source": "get_var_1",
+      "target": "reply_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e6",
+      "source": "get_var_2",
+      "target": "reply_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}
+

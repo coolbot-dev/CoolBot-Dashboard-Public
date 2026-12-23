@@ -1,0 +1,35 @@
+{
+  "name": "Analytics Recap",
+  "description": "Post a recurring analytics recap to a guild channel.",
+  "type": "SCHEDULED",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "scheduled_start",
+      "data": {
+        "cron_expression": "0 17 * * 1",
+        "timezone": "America/New_York"
+      },
+      "position": { "x": 220, "y": 220 }
+    },
+    {
+      "id": "message_1",
+      "type": "send_message",
+      "data": {
+        "channel_id": "{{global.analytics_recap_channel_id}}",
+        "message": "Weekly analytics recap time. Peak activity was {{analytics.guild.peak_activity_hour}} UTC, top chatter was {{analytics.guild.top_user_name}}, and active roster participation hit {{analytics.guild.roster_participation_rate}} percent."
+      },
+      "position": { "x": 470, "y": 220 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "message_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}

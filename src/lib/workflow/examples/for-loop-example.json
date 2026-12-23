@@ -1,0 +1,89 @@
+{
+  "name": "For Loop Example",
+  "description": "Iterates over a list and sends a message for each item",
+  "type": "SLASH_COMMAND",
+  "nodes": [
+    {
+      "id": "start_1",
+      "type": "command_start",
+      "data": {
+        "blockType": "command_start",
+        "name": "list-items",
+        "description": "List items in a collection"
+      },
+      "position": { "x": 250, "y": 250 }
+    },
+    {
+      "id": "set_var_1",
+      "type": "set_variable",
+      "data": {
+        "blockType": "set_variable",
+        "name": "items",
+        "value": "['Apple', 'Banana', 'Cherry', 'Date']",
+        "scope": "workflow"
+      },
+      "position": { "x": 450, "y": 250 }
+    },
+    {
+      "id": "loop_1",
+      "type": "for_loop",
+      "data": {
+        "blockType": "for_loop",
+        "collection": "{{vars.items}}"
+      },
+      "position": { "x": 650, "y": 250 },
+      "subgraph": {
+        "nodes": [
+          {
+            "id": "loop_reply_1",
+            "type": "send_reply",
+            "data": {
+              "blockType": "send_reply",
+              "message": "Item {{loop.index}}: {{loop.item}}",
+              "ephemeral": true
+            },
+            "position": { "x": 250, "y": 250 }
+          }
+        ],
+        "edges": []
+      }
+    },
+    {
+      "id": "reply_1",
+      "type": "send_reply",
+      "data": {
+        "blockType": "send_reply",
+        "message": "Finished listing all items!",
+        "ephemeral": true
+      },
+      "position": { "x": 850, "y": 250 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_1",
+      "target": "set_var_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e2",
+      "source": "set_var_1",
+      "target": "loop_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    },
+    {
+      "id": "e3",
+      "source": "loop_1",
+      "target": "reply_1",
+      "sourceHandle": "next",
+      "targetHandle": null,
+      "type": "flow"
+    }
+  ]
+}
+
